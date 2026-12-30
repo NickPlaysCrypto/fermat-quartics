@@ -1,0 +1,7 @@
+Verified 53 finite X witnesses at 17 places and both real places.
+Masks with local witnesses and places contributing 1/2: {3: ['2.103', '2.153', '5.4', '19.11', '881.0'], 7: ['2.103', '2.153', '5.4', '11.10', '19.11', '419.291', '881.0'], 9: ['2.103', '2.153', '5.4', '19.11', '881.0'], 13: ['2.103', '2.153', '5.4', '11.10', '19.11', '419.291', '881.0'], 17: ['2.103', '2.153', '5.4', '11.10', '19.11', '419.291', '881.0'], 21: ['2.103', '2.153', '5.4', '19.11', '881.0'], 27: ['2.103', '2.153', '5.4', '11.10', '19.11', '419.291', '881.0'], 31: ['2.103', '2.153', '5.4', '19.11', '881.0']}
+Changed cone 0 coordinate 1 mask 9 contributions ['2.103', '2.153', '5.4', '19.11', '881.0']
+Changed cone 0 coordinate 2 mask 9 contributions ['R-', '2.103', '5.4', '19.11', '881.0']
+Changed cone 1 coordinate 1 mask 9 contributions ['2.103', '2.153', '19.11']
+Changed cone 1 coordinate 2 mask 9 contributions ['5.4', '19.11', '881.0']
+Mixed sum = 1/2. Mask 9 uses -(89+3v).

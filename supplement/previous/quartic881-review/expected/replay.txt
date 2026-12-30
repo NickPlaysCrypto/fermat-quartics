@@ -1,0 +1,6 @@
+Quotient, translations, forward and reverse square classes OK
+E places 7 twist -1 bits [(1, 1, 0), (0, 0, 1), (0, 0, 1), (1, 1, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)] sum [0, 0, 0]
+V places 7 twist None bits [(0, 0, 0), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 0), (0, 0, 0), (0, 0, 0)] sum [0, 0, 1]
+K places 7 twist None bits [(1, 1, 0), (0, 0, 1), (0, 0, 1), (1, 1, 0), (0, 0, 0), (0, 0, 0), (0, 1, 0)] sum [0, 1, 0]
+Z places 11 twist (8810, -300) bits [(0, 0, 0), (0, 0, 1), (0, 0, 1), (1, 1, 1), (1, 0, 1), (1, 0, 0), (0, 0, 0), (1, 0, 0), (0, 0, 0), (0, 0, 0), (0, 1, 0)] sum [0, 0, 0]
+Both twisted lifts pass. Run cross.py for the higher pairing.

@@ -1,0 +1,1021 @@
+% Agent-Model: gpt-6.3-astra
+% Agent-Platform: Codex App
+% Agent-Billing: subscription
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.16in,textheight=8.55in,top=1.21in,
+  headheight=23pt,headsep=18pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{23,48,69}
+\definecolor{teal}{RGB}{14,94,95}
+\definecolor{rulecolor}{RGB}{151,177,180}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Higher descent and rational points on three Fermat quartics with coefficients 881, 4177 and 4721},
+ pdfauthor={nickplayscrypto},pdfsubject={Number theory preprint}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Sel}{\mathrm{Sel}}
+\newcommand{\Pic}{\mathrm{Pic}}
+\newcommand{\Br}{\mathrm{Br}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\cor}{\operatorname{Cor}}
+\newcommand{\CT}[2]{\langle #1,#2\rangle}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}{\operatorname{N}}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\mfile}[1]{\texttt{#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\topic}[1]{\par\medskip\noindent{\color{ink}\bfseries #1.}\enspace}
+\newcommand{\running}[1]{\fancyhead[R]{\sffamily\small\color{ink}#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}THREE FERMAT QUARTICS}
+\running{Rational points}
+\fancyfoot[L]{\sffamily\small\color{ink}Preprint 1.0\quad \textcolor{teal}{/}\quad 30 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height 0.5pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}
+   {-2.2ex plus -.5ex minus -.1ex}{1.15ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}
+   {-1.9ex plus -.3ex minus -.1ex}{.8ex plus .1ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\numberwithin{equation}{section}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.13}
+\linespread{1.09}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ordq}{\operatorname{ord}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\tab}{\medskip\noindent}
+\newcommand{\casepage}[1]{\newpage\running{#1}}
+\begin{document}
+\pdfbookmark[0]{Three Fermat quartics}{title}
+\begin{center}
+{\LARGE\bfseries\color{ink} Higher descent and rational points on three\\[3pt]
+ Fermat quartics with coefficients 881, 4177 and 4721\par}
+\medskip
+{\large nickplayscrypto}\\[3pt]
+{\small Independent researcher\quad$\cdot$\quad
+\href{https://doi.org/10.5281/zenodo.25811196}{doi:10.5281/zenodo.25811196}}
+\end{center}
+\begin{abstract}
+We determine all rational points of $X^4+Y^4=pZ^4$ for $p=4177,4721$
+and give a common argument including the earlier case $p=881$.
+A local square test lifts a putative extra point to an elliptic curve
+over $\Q(\sqrt{2p})$. We transfer the rank calculation to $\Q(\sqrt p)$,
+bound a Selmer projection by a first Cassels--Tate pairing and evaluate
+a second pairing on a higher covering. In each case the two values
+are $1/2$ and the rank is one. Two reductions and a formal group argument
+finish the calculation without a generator. We give reproducible local
+certificates and a reciprocity check at the dyadic places for the two
+larger coefficients.
+\end{abstract}
+\section{The result}
+\begin{theorem}\label{main}
+For each row below the smooth projective curve $\cD_p$ defined by
+$X^4+Y^4=pZ^4$ has precisely eight rational points. They are
+$[\pm a:\pm b:1]$ and $[\pm b:\pm a:1]$ with independent signs.
+\end{theorem}
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$p$&$a$&$b$&lift prime&Chabauty prime&finite image to exclude\\
+\midrule
+881&4&5&3&53&$40/41$\\
+4177&3&8&11&41&$48/73$\\
+4721&5&8&11&23&$80/89$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Flynn and Wetherell \cite[\S4]{FW} treated $17$. P\u{a}durariu
+\cite[Thm.~2.3.5]{Pad} treated $97$. Spearman \cite{Sp} proves a
+rank-two result for $y^2=x^3-px$ over $\Q$ for primes of this form.
+Here we need the rank of a different curve over a quadratic field.
+
+The $881$ result and its local calculations appeared in \cite{old}.
+We reuse those calculations with attribution and replace the trace
+argument by a common twist identity. The other two sets of contacts,
+local calculations and point determinations are given here. We use
+higher descent in the setting of \cite{F1} and elliptic Chabauty
+as in \cite{Bruin}. No hypothesis on analytic ranks or finiteness of
+the Tate--Shafarevich group is used.
+
+\casepage{From fourth powers to squares}
+\section{Three simultaneous squares}\label{three}
+Throughout, $p=a^4+b^4$ is one of the three primes in Theorem~\ref{main}.
+Write
+\[
+ h=a^2+b^2,\quad m=ab,\quad c=b^2-a^2,\qquad t=2(h+m),\quad j=-2(h-m).
+\]
+\[
+ A_0=(a+b)^2,\quad B_0=(a-b)^2.
+\]
+In particular $h^2-2m^2=p$. Take primitive integral coordinates on
+$\cD_p$. Clearly $Z\ne0$. A prime dividing both $X,Y$ divides $Z$,
+even at $p$ since its exponent in the coefficient is one. Thus
+$\gcd(X,Y)=1$. Fourth powers modulo 16 give $Z$ odd and $X,Y$ of
+opposite parity. Neither is zero modulo $p$. The four roots of $x^4=-1$
+modulo $p$ are $\pm a/b,\pm b/a$. By negating $Y$ if necessary we
+can use one of $a/b,b/a$ for $X/Y$. Both choices make
+\[
+ U=\frac{h(X^2+Y^2)-2mXY}{p},\qquad
+ V=\frac{m(X^2+Y^2)-hXY}{p}
+\]
+integral. Expanding gives
+\[
+ U^2-2V^2=Z^4,\qquad X^2+Y^2=hU-2mV,\qquad XY=mU-hV.
+\]
+Here $U>0$, $U\equiv1\bmod4$ and $2\mid V$. The two nonnegative
+integers $(U+Z^2)/2$ and $(U-Z^2)/4$ have product $(V/2)^2$.
+The first is odd. A common odd prime would divide $U,V$, hence
+$X^2+Y^2$ and $XY$, a contradiction. Thus they are coprime squares
+$r^2,s^2$. Choose signs so $V=2rs$. Writing $U=r^2+2s^2$ gives
+\begin{equation}\label{forms}
+\begin{aligned}
+ A(r,s)&=A_0(r^2+2s^2)-2trs=(X+Y)^2,\\
+ B(r,s)&=B_0(r^2+2s^2)-2jrs=(X-Y)^2,\\
+ C(r,s)&=r^2-2s^2=Z^2 .
+\end{aligned}
+\end{equation}
+All three values are nonzero. If $s=0$, then $r=\pm1$ and $Z=\pm1$.
+Solving for $X,Y$ from the two signed sums, and undoing the sign
+choice, gives exactly the listed points. Conversely each listed point
+works. We shall rule out $s\ne0$.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$p$&$h$&$m$&$A_0$&$B_0$&$t$&$j$\\
+\midrule
+881&41&20&81&1&122&$-42$\\
+4177&73&24&121&25&194&$-98$\\
+4721&89&40&169&9&258&$-98$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two forms share discriminant $8p$, since
+$t^2-2A_0^2=j^2-2B_0^2=2p$. We exploit the same choice of square root
+in both forms. This determines the elliptic curve to which the rank
+calculation applies.
+
+\casepage{The local lift}
+\section{A single elliptic cover}\label{lift}
+Let $K=\Q(w)$ with $w^2=2p$ and put
+\[
+             \alpha=(t+w)/A_0,\qquad\beta=(j+w)/B_0.
+\]
+\begin{lemma}\label{liftlemma}
+If $r,s$ are coprime, $s\ne0$ and $A,B,C$ in \eqref{forms} are
+nonzero squares, then $u=r/s$ occurs on the curve
+\[
+             y^2=(u-\alpha)(u-\beta)(u^2-2)
+\]
+over $K$.
+\end{lemma}
+\begin{proof}
+The norms of $r-\alpha s,r-\beta s$ are $A/A_0,B/B_0$, both squares.
+Their product $L$ has norm $n^2$. The identity
+$(L+n)^2=L(\operatorname{Tr}L+2n)$, with the sign of $n$ chosen to
+give $L+n\ne0$, yields $L=d z^2$ with $d$ a signed squarefree integer.
+
+At any odd prime $l\ne p$ the first factor has even valuations above
+$l$. Multiply it by the square $A_0$. If $l\nmid s$ its difference
+from its conjugate is a unit. A prime dividing it thus splits and its
+order is even by the norm. If $l\mid s$ and $l\nmid A_0$ both are units.
+If $l\mid s,A_0$, then $l$ splits by $t^2-2p=2A_0^2$ and $t$ is a
+unit. Where $w\equiv-t$, the identity $\alpha=2A_0/(t-w)$ proves
+$r-\alpha s$ is a unit. The norm deals with the other place. The same
+proof works for $\beta$. Since $l$ is unramified, $l\nmid d$.
+
+Now $|u|>\sqrt2$. The positive roots of $A(u,1)$ straddle $\sqrt2$
+and the negative roots of $B(u,1)$ straddle $-\sqrt2$, since each
+pair has product 2. By positivity of $A,B$, all four linear factors
+have the same sign. Thus $d\in\{1,2,p,2p\}$.
+
+The table enumerates the projective residues at which all three forms
+are squares, allowing zero. Test $(1,0)$ and all $(i,1)$, and use
+the reciprocal formula above for a vanishing denominator.
+\begin{center}
+\begin{tabular}{rrrlll}
+\toprule
+$p$&$l$&$w\bmod l$&$(\alpha,\beta)$&$(r,s)$&$L\bmod l$\\
+\midrule
+881&3&1&$(0,1)$&$(1,0)$&1\\
+4177&11&4&$(0,9)$&$(1,0),(6,1)$&1,4\\
+4721&11&2&$(10,4)$&$(1,0),(6,1)$&1,3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The products are nonzero squares. Rescaling the pair multiplies $L$
+by a square. Both 2 and $p$ are nonsquares modulo $l$, so $d=1$ or
+$2p$, both squares in $K$. Divide by $s^2$ and use $C/s^2=u^2-2$.
+\end{proof}
+
+\casepage{The same rank over two fields}
+\section{The rank transfer}\label{ranktransfer}
+Put $d=\alpha-\beta$, $J_0=\alpha^2-2$, $e=dJ_0$ and
+\[
+          H=J_0+2\alpha d,\qquad J=e(2\alpha+d).
+\]
+The substitution $x=e/(u-\alpha),\ Y_E=ey/(u-\alpha)^2$ gives
+\begin{equation}\label{ell}
+ E_0:\quad Y_E^2=x^3+Hx^2+Jx+e^2,\qquad \pi=\alpha+e/x .
+\end{equation}
+For rational $u$ the denominator $u-\alpha$ is nonzero.
+With $\mathcal E_D:y^2=x(x^2+2Dx-D^2)$ and $D=p-mw$,
+the map $(x,Y_E)\mapsto(\sigma^2(x+J_0),\sigma^3Y_E)$, $\sigma=-c/2$,
+identifies $E_0$ with $\mathcal E_D$. Indeed the constant term after
+translation is zero and
+\[
+ \sigma^2(H-3J_0)=2D,\qquad
+ \sigma^4(J-2HJ_0+3J_0^2)=-D^2 .
+\]
+\begin{prop}\label{transfer}
+For $F=\Q(v)$, $v^2=p$, $\delta=2v(v+c)$ and $E=\mathcal E_\delta$,
+one has $\rk E_0(K)=\rk E(F)$.
+\end{prop}
+\begin{proof}
+Set $M=KF$. Since $(D+cv)^2=D\delta$, the curves are isomorphic
+over $M$. Moreover $N_{K/\Q}(D)=pc^2$ and $N_{F/\Q}(\delta)=8pm^2$.
+Thus $\bar D/D$ and $\bar\delta/\delta$ have class 2 in $K,F$
+respectively. Each field gives $M$ on adjoining $\sqrt2$.
+In either quadratic extension, the invariant and anti-invariant
+subspaces after tensoring the group with $\Q$ come from the original
+curve and its quadratic twist by 2. The latter is isomorphic to the
+conjugate, of equal rank. Thus both ranks double on passage to $M$.
+\end{proof}
+
+Let $\phi:E\to E'$ be quotient by $(0,0)$ and $\psi$ its dual. Then
+\[
+ E':\ y^2=x(x^2-4\delta x+8\delta^2),\qquad
+ x(\psi Q)=\frac{x(Q)^2-4\delta x(Q)+8\delta^2}{4x(Q)} .
+\]
+The other two roots on each curve require $\sqrt2$ or $i$, so each
+has one nonzero rational point of order two. On $E$ write $T_E=(0,0)$.
+The point $G=(-4m^2,4mh(v+c))$ has the same nontrivial $x$-descent
+class $-1$ as $T_E$. But $G+T_E$ has abscissa $\delta^2/(4m^2)$,
+and a preimage by $\psi$ has
+\[
+                 x=z=2\delta(h+v)/a^2,\qquad y=\pm z\delta/m
+\]
+with sign chosen to map to $G+T_E$. If this point downstairs were a
+double, the preimage would belong to $\phi E(F)+\ker\psi$, with class
+1 or 2. Both have square norm, whereas $N(z)=(8b^2)^2p$. Thus
+$G,T_E$ are independent modulo doubles and $\rk E(F)\ge1$.
+
+\casepage{Two isogeny bounds}
+\section{A Selmer projection}\label{selmer}
+Write $S_\phi$ for the isogeny Selmer group using the $x$-map on $E'$
+and $S_\psi$ for the one using $E$. We use standard isogeny descent
+\cite[Chap.~X]{Sil}. Our conventions are $\psi\phi=[2]$ and
+$\phi\psi=[2]$. All dimensions in this section are over $\F_2$.
+
+\begin{lemma}
+$\dim S_\phi\le3$ and $\dim S_\psi\le4$.
+\end{lemma}
+\begin{proof}
+Outside the primes over $2p$ the valuation of $\delta$ is even.
+Indeed its trace is $4p$, so a dividing prime there is split with
+only one conjugate dividing $\delta$. Now use the norm in
+Proposition~\ref{transfer}. Remove the even order by square scaling.
+A positive or negative odd order of $x$ then gives odd order of the
+cubic on either curve. The exceptional kernel classes $2,-1$ also
+have even order here.
+
+For clarity, these norm $-1$ units and indicated roots $v$ modulo
+256, at which $\delta$ has order two, are checked by integer arithmetic.
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule
+$p$&unit&$v\bmod256$\\
+\midrule
+881&$106316171432+3581882825v$&153\\
+4177&$4705982784845200596839958307656+72814537696742108814167666009v$&247\\
+4721&$31741837309872686688568+461971369504176567625v$&231\\
+\bottomrule
+\end{tabular}
+\end{center}
+Conjugation inverts ideal classes. A class of order two therefore
+has a representative $I$ with $\bar I=\gamma I$. The norm of $\gamma$
+is $\pm1$ and we can arrange norm 1 by the displayed unit. Hilbert 90
+allows rescaling to a conjugation-invariant ideal. Such an ideal is
+principal, since inert primes and split pairs give rational ideals
+and the only ramified prime is $(v)$. Thus there is no class group
+2-torsion. Valuation parities at the three primes over $2p$ leave only
+units modulo squares, of dimension two. The ambient dimension is at
+most five.
+
+On $E'$ the quadratic factor is positive, so both signs must be positive.
+The two sign maps are independent by $-1$ and the unit. On $E$ remove
+the square at the indicated dyadic place. The same order argument
+excludes the class of 2 there. This proves both bounds.
+\end{proof}
+
+The sequence $E[\phi]\hookrightarrow E[2]\twoheadrightarrow E'[\psi]$
+gives
+\[
+ E'[\psi](F)\longrightarrow S_\phi\longrightarrow
+ \Sel_2(E/F)\longrightarrow S_\psi .
+\]
+Indeed, a class in the kernel of projection lifts in cohomology.
+Locally its Kummer point is $\psi Q$ and the lift can be taken from
+$Q$ by $\phi$-descent. The ambiguity comes from $E'[\psi]$, also
+Kummer. The first arrow contributes the nontrivial class 2.
+
+\casepage{The first pairing}
+\section{A nonzero alternating minor}\label{lower}
+The image in $S_\psi$ maps in $\Sha(E')$ into $\phi\Sha(E)$ and is
+orthogonal to all of $S_\psi$, by adjunction since $\psi$ kills the
+other argument \cite[Thm.~3.1]{F1}. It suffices to exhibit a nonzero
+alternating minor on $S_\psi$ to obtain
+\begin{equation}\label{dim}
+            \dim\Sel_2(E/F)\le(3-1)+(4-2)=4 .
+\end{equation}
+
+For $r_0^2+s_0^2=d_0 k^2\ne0$ in $F$ consider the doubling cover
+$Z(d_0,r_0+is_0)$ of $E'$ defined by
+\[
+ x=d_0(U/t')^2,\qquad x-2\delta(1+i)=(r_0+is_0)((y+iz)/t')^2.
+\]
+The ordinate is $d_0kU(y^2+z^2)/(t')^3$. The projective equations are
+\begin{align*}
+ q_0&=s_0(y^2-z^2)+2r_0yz+2\delta(t')^2=0,\\
+ q_1&=(r_0-s_0)(y^2-z^2)-2(r_0+s_0)yz-d_0 U^2=0 .
+\end{align*}
+The two binary forms have simple disjoint roots by their discriminants
+and coefficient determinant $-(r_0^2+s_0^2)$ in the basis
+$y^2-z^2,2yz$. The fiber product over $[y:z]$ is smooth connected
+of genus one. Over a general point of $E'$ the three square roots with
+specified product give four choices. The geometric deck group is
+the Klein four group of even sign changes. Hence the induced isogeny
+has kernel the full 2-torsion and factors through doubling followed
+by an isomorphism defined over $F$ by uniqueness.
+
+For $Z(1,H')$ with $H'$ scalar, the untwisted row $H'=1$ has
+$(y,z,t',U)=(1,0,0,1)$ above the origin. Twisting by $H'$ changes the
+last two root signs, translation by the unique rational nonzero
+element $T'$ of $E'[2]$. Thus this row represents the inclusion
+of $H'$ from $E'[\psi]$. Local solubility puts $H'$ in $S_\psi$
+by the isogeny Kummer sequence.
+
+A polar $\ell_j$ at a conic contact cuts twice a degree-two fiber $D'_j$.
+The two fiber involutions negate $U,t'$ respectively. Their product
+has no fixed point by disjointness of the branch pairs, so
+$D'_0-D'_1$ represents $T'$. Thus $\ell_0/\ell_1$ has divisor twice
+a representative of $T'$. Against a second scalar $H''$ evaluate
+the quaternion $(\ell_0\ell_1,H'')$ in local projective coordinates.
+This uses the homogeneous space formula \cite[\S\S4--5]{F2}, since
+the associated Picard cocycle multiplies the half-divisor class by
+the character of $H''$. Changing the quotient to a product or changing
+a projective representative introduces only squares.
+
+\casepage{Lower and higher contacts}
+\section{Local data and the higher lift}\label{higher}
+Take the following two scalar rows $H_1,H_2$ for each prime. For
+$H'=H_i$ use contacts $(1,0,0)$ and $(Y,Z,W)$ in the coordinates
+$(y,z,t')$ and $(y,z,U)$. Use
+$\ell_0=z$, $\ell_1=H'((Y-Z)y-(Y+Z)z)-WU$.
+\begin{center}\small
+\begin{tabular}{rrll}
+\toprule
+$p$&$i$&$H_i$&$(Y,Z,W)$\\ \midrule
+881&1&$v$&$(41+v,v-1,2v)$\\
+&2&$178-6v$&$(31+v,27+v,24)$\\
+4177&1&$v-64$&$(89+v,36,-239+5v)$\\
+&2&$1745-27v$&$(3155-49v,v-71,-190658+2950v)$\\
+4721&1&$v-64$&$(44+4v,v-89,-847+23v)$\\
+&2&$481-7v$&$(63-v,v-71,2886-42v)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitute $y=H'M^2$, $z=-\delta N^2$, $t'=H'MN$ and solve
+$U^2=H'(y^2-2yz-z^2)$. Check both real signs, primes above $2p$,
+the factors of the norms of $H_1,H_2,\delta$ and possible content
+of the contact (common prime divisors of its coordinate norms).
+Elsewhere the conics have smooth reduction with simple disjoint
+branches. A smooth genus-one curve over a finite field has a point
+\cite{Lang}, which lifts. Primitive polars cut double fibers over
+the valuation ring and the other entry is a unit, so the symbols vanish.
+Section~\ref{checks} describes the finite tests.
+
+Here $q.r$ indicates $v\equiv r\bmod q$ (modulo 256 over 2).
+Write $\infty_\pm$ for the sign of $v$. Each entry lists exactly
+the places contributing $1/2$ in the given direction.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$p$&$H_1$ against $H_2$&$H_2$ against $H_1$\\ \midrule
+881&$\infty_+,2.153,2.103$&$\infty_-,2.103,881$\\
+4177&$\infty_+$&$\infty_-$\\
+4721&$2.25$&$\infty_-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each sum is $1/2$ modulo one, giving \eqref{dim} by alternation.
+
+For the higher step take the following $Z=Z(d_0,\eta)$ with
+$\eta=r_0+is_0$ and twist $\Delta$.
+\begin{center}\small
+\begin{tabular}{rllll}
+\toprule
+$p$&$d_0$&$\eta$&$k$&$\Delta$\\ \midrule
+881&$6946-142v$&$2v(v-71+32i)$&$2v$&$8810-300v$\\
+4177&$4482+14v$&$-2(7+v+16i)$&$-2$&$20885-173v$\\
+4721&$5350+50v$&$25+v+2i$&1&$-23605+115v$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $N_{F/\Q}(d_0)$ is nonsquare in each row. The twist will select a
+locally soluble double cover of $Z$.
+
+\casepage{Four tangent planes}
+\section{An explicit covering of degree two}\label{pencil}
+Write $q_i=f_i(y,z)+d'_i W^2$ with $d'_0=2\delta$, $d'_1=-d_0$.
+Write $B_i$ for the symmetric bilinear form of $q_i$. Use these contacts.
+\begin{center}\small
+\begin{tabular}{rll}
+\toprule
+$p$&$R_0$&$R_1$\\ \midrule
+881&$(5v-155,80,8v-192)$&$(103-37v,342+38v,38v)$\\
+4177&$(-3329-7v,4v-100,96)$&$(9,4,1)$\\
+4721&$(2v-2,-1486-114v,49+v)$&$(43735+35v,18340,524)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $S=(s,t,0)$ put $P_i(s,t)=f_i(s,t)R_i-2B_i(R_i,S)S$.
+This is an isomorphism from $\PP^1$ onto the conic by projection
+from $R_i$, whose last coordinate is nonzero. Write $\bar P_i$ for
+its first two coordinates, which never vanish together. Define
+\begin{equation}\label{pairquadrics}
+        \XX\subset\PP^3:\quad
+        \bar P_0(s_0',t_0')=\Delta\bar P_1(s_1',t_1').
+\end{equation}
+The common pair and the last coordinates of $P_0,\Delta P_1$ give
+a map to $Z$. Locally on $Z$, recover the two conic parameters
+and choose representatives. Their relative scale is a square root
+of a unit, giving a finite \'etale double cover. With
+$\ell_i=B_i(R_i,-)$, one has $\ell_i(P_i)=-2B_i(R_i,S)^2$.
+The cover thus adjoins $\sqrt{\Delta\ell_0/\ell_1}$.
+The half-divisor is the same nonzero class $T'$ as in
+Section~\ref{lower}, so the cover is geometrically connected.
+The Picard pullback has kernel $\langle T'\rangle$, since it has
+degree two and kills $T'$. Thus the Jacobian is $E'/\langle T'\rangle
+\simeq E$ and the dual map is $\phi$. Consequently $\phi[\XX]=[Z]$
+is killed by two, and $4[\XX]=0$.
+
+Write the equations as $Q_y=Q_z=0$. The determinant of block $i$
+of $Q_y-\lambda Q_z$, before applying the scale $1$ or $-\Delta$,
+is $d'_iR_{i,3}^2 f_i(\lambda,1)$ by expansion. Hence there are four
+simple roots. At each the quadric has rank three and its vertex misses
+$\XX$, since otherwise the adjugate formula would give determinant
+derivative zero. This proves smoothness too.
+
+For each cone use a tangent plane $L_i$ as specified on the next page,
+including its conjugate. Projection from the vertex gives a degree-two
+pencil. Each plane cuts twice a fiber $D_i$ with $2D_i\sim\HH$, the
+hyperplane class. A degree-two class has a unique complete pencil by
+Riemann--Roch. Its fiber lines recover the cone, so the four distinct
+cones give exactly the four halves of $\HH$ in $\Pic^2\bar\XX$.
+
+\casepage{The two quadratic orbits}
+\section{Planes and square classes}\label{entries}
+Use $K_j=F(\rho_j)$, $\rho_j^2=(j+1)b_*$ for $j=0,1$, with
+\[
+ b_*=\begin{cases}
+ 1217-41v & (881),\\
+ d_0 & (4177,4721).
+ \end{cases}
+\]
+The respective norms of $b_*$ are $128,2\cdot3104^2,2\cdot2900^2$,
+so both fields are quadratic over $F$. Each contains the two roots
+of its block. For $881$ we use the planes of \cite[\S9]{old},
+also given in the supplement. For the larger cases the following
+formulas specify the planes from the four small data files
+\mfile{rank/sol$p$\_$j$.txt}, with $p,j$ replaced by integers.
+
+Write $f_j(S,T)=b(S^2-T^2)+2h'ST$ locally in this paragraph.
+Take $\lambda=(-h'+k\rho_j)/b$ and put $i=1-j$. Write the two
+binary forms $P_{j,y}-\lambda P_{j,z}$ and $P_{i,y}-\lambda P_{i,z}$
+as $c_0(S-\lambda T)^2$ and $CS^2+2H'ST+IT^2$. Put
+\[
+ D_*=-d'_i f_i(\lambda,1),\quad n=\Delta Cc_0,\quad
+ U_*=Cs'_i+H't'_i,\quad V_*=R_{i,3}t'_i,\quad
+ W_*=(s'_j-\lambda t'_j)/\Delta^{1-j}.
+\]
+Then $CI=(H')^2-D_*R_{i,3}^2$ and the cone equation becomes
+$U_*^2-D_* V_*^2=nW_*^2$. The files give nonzero solution triples
+$(U_0,V_0,W_0)$ in the basis $1,v,\rho_j,v\rho_j$. Substitute to
+verify, take $U_0U_*-D_* V_0V_*-n W_0W_*$ and clear denominators
+and common integer content by a positive rational factor. This fixes
+the normalization of $L_j$. A second check restricts the original
+cone matrix to each plane and obtains rank one.
+
+For $4177,4721$ take the following entries and their conjugates.
+\begin{center}\small
+\begin{tabular}{rlll}
+\toprule
+$p$&$\gamma_0$&$\gamma_1$&$(z_0,z_1)$\\ \midrule
+4177&$v(605+5v+6\rho_0)$&$485+11v+3\rho_1$&$(37+v,79+v)$\\
+4721&$v(905+17v+22\rho_0)$&$937+29v+22\rho_1$&$(v-43,v-35)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Their relative norms are $v^3 z_0^2,v z_1^2$. For $881$, set
+$u_*=-(89+3v)$, $c_0'=(7272+245v)(30+v)$ and
+$c_1'=(7272+245v)(653+22v)$. As in \cite[\S10]{old}, take
+\begin{align*}
+ \gamma_0&=u_*c_0'(-6312-104v+(18891+643v)\rho_0),\\
+ \gamma_1&=c_1'(-1578+138v+(3679+121v)\rho_1).
+\end{align*}
+The parenthesized terms have norms $16h_*,h_*$ with
+$h_*=-2155904+98944v$. In every case the total norm is a square.
+
+\casepage{The mixed pairing}
+\section{From four signs to a Brauer class}\label{brauer}
+Index the conjugate planes by the four letters $0+,0-,1+,1-$.
+The roots of the corresponding entries $\gamma_i$ have product
+in $F$. Their Galois signs thus form an even-weight cocycle in the
+permutation module on the letters. Even vectors modulo the all-ones
+vector identify with $E[2]$. A pair goes to $D_i-D_j$. In integral
+lifts the map is
+\[
+       (n_i)\longmapsto\sum_i n_iD_i-\tfrac12(\sum_i n_i)\HH .
+\]
+Indeed the four halves form an affine copy of $E[2]$. Summing the
+labels of an even subset is independent of origin and unchanged by
+complementation. This gives a Galois-equivariant isomorphism. The
+dot product on this two-dimensional quotient is the nondegenerate
+alternating form, hence gives the Weil pairing in sign notation.
+Let $Y$ be the image of the sign cocycle in $H^1(F,E)[2]$.
+
+\begin{prop}\label{mixedprop}
+For $\xi=[\XX]$ and $Y$ as above, once the stated local tests hold,
+$\xi,Y\in\Sha(E)$ and
+\[
+ \CT{\xi}{Y}=
+ \sum_{\nu}\sum_{j=0}^1 \sum_{\mu\mid\nu}
+       \inv_\mu\bigl(L_j(P_\nu),\gamma_j\bigr),
+ \qquad P_\nu\in\XX(F_\nu),
+\]
+where $\mu$ ranges over the places of $K_j$ over $\nu$. Points may
+be chosen off the plane sections.
+\end{prop}
+\begin{proof}
+Local solubility of $\XX$ and local membership of $Y$ are treated
+below. For a common linear denominator $l$ over $F$ with section
+$H_l$, put $g_i=L_i/l$. Consider
+$\sum_j\cor_{K_j/F}(g_{j+},\gamma_j)$.
+Lift the sign cocycle to an integral cochain $n$ with differential
+$2m$. On each orbit the permutation lattice is induced from the
+trivial lattice of the letter stabilizer. By Shapiro's lemma the
+sign in that coordinate restricts to the character of
+$\sqrt{\gamma_j}$. Its integral connecting cocycle maps under
+$e_i\mapsto g_i$ to the corestriction of the corresponding cyclic
+algebra. Thus the sum is represented by $\prod_i g_i^{m_i}$.
+Since $\operatorname{div}g_i=2D_i-H_l$, its divisor is the coboundary of
+$\sum_i n_iD_i-\frac12(\sum_i n_i)H_l$. This proves unramifiedness
+and identifies the Picard image as that of $Y$.
+
+The degree sequence determines the image in $H^1(F,E)$ only modulo
+$\langle\xi\rangle$. The sign construction supplied an actual lift
+killed by two, and alternation makes the ambiguity harmless. Apply
+\cite[\S4]{F2}. The projection formula cancels $l$ by the square
+total norm. Local corestriction preserves the invariant, so no local
+degree factor occurs. This proves the formula.
+\end{proof}
+
+\casepage{Local membership}
+\section{Why the local comparisons suffice}\label{local}
+At each exceptional place we compare $\gamma$ with
+$L_i(P)/L_i(Q)$ for two local points on $\XX$, modulo squares in
+the factors and one scalar common to all four letters. The test
+allows $P=Q$. Here is a justification that also accounts for the
+possible odd change of sign in choosing compatible square roots.
+
+Write $A'=P-Q$. Over the algebraic closure take a degree-zero divisor
+$R$ and a function $h'$ with $\operatorname{div}h'=A'-2R$, moving
+divisors off the supports. For $f_{ij}=L_i/L_j$ and $D=D_i-D_j$,
+Weil reciprocity gives
+\[
+                f_{ij}(A')=\big(f_{ij}(R)h'(D)\big)^2 .
+\]
+These roots are multiplicatively compatible in the indices. Comparing
+their Galois transforms with the roots for the permuted letters gives
+\[
+       \frac{f_{\tau i,\tau j}(\tau R-R)}
+       {(h'/\tau h')(\tau D)}.
+\]
+This is the Weil pairing of $[\tau R-R]$ with $[\tau D]$ because
+$\operatorname{div}(h'/\tau h')=2(\tau R-R)$. Thus it reads the
+Kummer cocycle of $[A']$ on all pairs of letters. The common scalar
+cancels. Another compatible choice changes signs on the letters
+up to a simultaneous flip. An even change adds a coboundary in $E[2]$.
+An odd change also adds the boundary of one letter, $\tau D_i-D_i$.
+That is itself Kummer since $D_i-2Q$ halves $\HH-4Q$. In either case
+the torsor image vanishes locally.
+
+\topic{Good odd places}
+The fields of the letters are unramified away from 2. For $881$
+the radicand has norm 128. For $4177$ the coefficients of $b_*$
+have gcd 2 and the only odd norm prime is 97. For $4721$ first
+divide by $25$, leaving $214+2v$ with coefficient gcd 2 and only
+odd norm prime 29. In either case such a prime cannot divide both
+conjugates, so its even norm exponent gives even valuation at the
+single prime where it occurs.
+
+Away from $2p$, the entries have even order in each factor after
+a common scalar if necessary. This is automatic off the norm support
+and checked directly on it. For $4177$ at $3.2$ the orders are
+$1,5,1$, so divide by 3 for this test alone. A common scalar changes
+the sign vector by a constant vector. We retain the original entries
+in the pairing. Unramified classes in $H^1(F_\nu,E[2])$ are local
+Kummer classes by good reduction in odd residue characteristic
+(use \'etale multiplication by two and Lang's theorem on the special
+fiber). The square scaling of Section~\ref{selmer} supplies good
+reduction even where $\delta$ has positive even order.
+
+\casepage{The local calculation}
+\section{Finite arithmetic and the rank}\label{checks}
+For the mixed calculation take $2,p$, the primes dividing the absolute
+norms of $\Delta$, the letter radicands and the relative norms of
+the entries, and the primes of bad reduction of the pencil. The
+latter are covered by the norm of the discriminant of the binary
+quartic determinant. Include the gcd of the absolute norms of the
+four coefficients of each plane to account for vertical content.
+The certificates use the following supports, allowing extra primes.
+\begin{center}\small
+\begin{tabular}{rllr}
+\toprule
+$p$&rational primes&places giving $1/2$&tuples\\ \midrule
+881&$2,5,11,13,19,41,61,419,881$&$2.153,2.103,5.4,19.11,881$&68\\
+4177&$2,3,13,19,43,97,4177$&$2.9,19.4,4177$&368\\
+4721&$2,5,19,23,29,131,359,4721$&$5.4,5.1,131.23,131.108,4721$&420\\
+\bottomrule
+\end{tabular}
+\end{center}
+Outside these sets the determinant has simple roots. Smooth genus-one
+reduction gives local points. Primitive planes have no vertical divisor
+because the geometrically integral special fiber spans projective space.
+The closure of a doubled divisor is doubled. Hence evaluation has even
+order and pairing against a unit gives zero.
+
+For each listed finite place use primitive tuples in \eqref{pairquadrics}.
+Let $n$ bound the two error orders from below, capped by the working
+precision, and let $h'$ be the least order of a two-column Jacobian
+minor. Freeze the other two coordinates. If $n>2h'$, Hensel lifting
+preserves the tuple to order $n-h'$. In a factor of relative ramification
+index $e'$ require the error order $e'(n-h')$ to exceed the order of
+the integral plane value by more than twice the order of 2. This
+preserves its square class. At $p$ use uniformizer $v$ in $F$.
+Real places are handled by sign intervals. Both real contributions
+to the mixed pairing vanish in each case.
+
+For the larger primes these are explicit local matches from
+Section~\ref{local}, against tuple zero in each list. The last two
+columns are minima over all main finite tests, with the margin measured
+beyond the required square-class precision.
+\begin{center}\small
+\begin{tabular}{rlllrr}
+\toprule
+$p$&place, index, scalar&place, index, scalar&place, index, scalar&
+$n-2h'$&margin\\ \midrule
+4177&$2.9,7,-2$&$2.247,1,-1$&$4177,6,v$&14&13\\
+4721&$2.25,0,2$&$2.231,26,1$&$4721,2,v$&12&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $881$ the corresponding indices are $0,1,0$ at $2.153,2.103,881$
+in the main lists of \cite[\S12]{old}. The supplemental check at
+$13.2$ for $4177$ generates 16 additional lifts. The first matches
+tuple zero with scalar 1 and invariant zero. This gives a direct
+comparison even where the unramified argument already suffices.
+
+\casepage{Checking the dyadic contributions}
+\subsection{Two calculations at 2}
+Write a Hilbert symbol as a bit, with 1 representing invariant $1/2$.
+At odd places with residue cardinality $Q$ and uniformizer $\varpi$,
+for arguments $\varpi^m u,\varpi^n w$ take the quadratic character of
+$(-1)^{mn}u^n/w^m$ in the residue field. For $\Q_2$ the basis
+$(-1,2,5)$ has only the entries $11,23,32$ nonzero, numbering from 1.
+For the ramified dyadic factors in the two larger cases take
+$\lambda^2=2$. The matrix in the basis $(-1,\lambda,1+\lambda,5)$ is
+\[
+ \begin{pmatrix}
+ 0&1&1&0\\1&1&1&1\\1&1&1&0\\0&1&0&0
+ \end{pmatrix}.
+\]
+The first and last rows follow by projection to $\Q_2$ using the norms
+$-2,-1$ of $\lambda,1+\lambda$. Use $(x,x)=(x,-1)$ and the trivial
+symbol $(-\lambda,1+\lambda)$ for the rest. Unit squares modulo
+$\lambda^5$ distinguish all 16 products after removing even powers
+of $\lambda$. The earlier $881$ calculation uses the local factors
+and norm tests of \cite[\S12]{old}.
+
+For an independent check of these dyadic sums for $4177,4721$, work
+one orbit and one place over 2 at a time. Choose a global element of
+$K_j$ approximating the first plane value there and 4 at the other
+place. Interpolate the two coefficients of $1,\rho_j$ linearly in $v$.
+The two dyadic roots of $v^2=p$ differ by twice a unit and the targets
+agree modulo 2. The precisions 22 and 23 both pass the strict order
+test above. Pair this element with $\gamma_j$. The contribution above
+the other dyadic place vanishes. Hilbert reciprocity gives the desired
+bit by summing over odd places dividing the norm product and the real
+places. The program factors the whole norm product, checks the sum of
+residue-degree-weighted orders, and repeats with distinct representatives.
+\begin{center}
+\begin{tabular}{rrcc}
+\toprule
+$p$&place&orbit 0&orbit 1\\ \midrule
+4177&2.247&1&1\\
+&2.9&1&0\\
+4721&2.25&0&0\\
+&2.231&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{prop}\label{rank}
+Each plus curve $E_0$ has rank one over $K$.
+\end{prop}
+\begin{proof}
+The local tests give $\xi,Y\in\Sha(E)$ and the sums in
+Proposition~\ref{mixedprop} are $5/2,3/2,5/2$ modulo one.
+Thus $Y\ne0$. Take $W=\xi$ if $2\xi=0$, otherwise $W=2\xi$.
+Then $W\ne0$, $2W=0$ and $W\ne Y$ by alternation. Therefore
+$\dim\Sha(E)[2]\ge2$. The Kummer sequence and \eqref{dim} give
+$\rk E(F)+1+2\le4$. Apply Section~\ref{ranktransfer}.
+\end{proof}
+
+\casepage{Two reductions}
+\section{Rational images by elliptic Chabauty}\label{images}
+On \eqref{ell} put $P=(0,e)$ and $T=(-J_0,0)$. Then $2T=O$,
+$\pi(O)=\alpha$ and $\pi(\pm P)=\infty$. The chord has slope $d$, so
+\[
+ x(P+T)=-d(\alpha+\beta),\qquad
+ \pi(\pm P+T)=\frac{\alpha\beta+2}{\alpha+\beta}=\frac{2m}{h}=:k .
+\]
+For each split prime $q$ in the table, enumerate the points on the
+two reduced cubics, including $O$. Both discriminants and $e$ are
+units. The column $n$ is the order of the reduced $P$, and the last
+two columns count halves in the residue group.
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$p$&$q$&$w\bmod q$&$w\bmod q^2$&size&$n$&$P$&$P+T$\\ \midrule
+881&53&15&1658&48&6&2&2\\
+&53&38&1151&60&60&0&0\\
+4177&41&20&471&36&18&0&4\\
+&41&21&1210&36&9&4&0\\
+4721&23&9&147&28&14&0&4\\
+&23&14&382&28&14&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Auxiliary good reductions $(q',w\bmod q',\mathrm{size})$ are
+$(59,13,74),(59,25,74),(11,2,10)$ in order. Each size has gcd two
+with the corresponding first size. Prime-to-characteristic torsion
+injects, and each residue characteristic is excluded by the other
+size. Thus $E_0(K)_{\mathrm{tors}}=\langle T\rangle$ and $P$ has
+infinite order.
+
+Write $P=I G+bT$ for a free generator $G$. If $I$ were even, the
+same one of $P,P+T$ would have a half in both rows. The table rules
+this out. An odd prime dividing $I$ would divide $P$ in the group.
+For $881$ the second group is generated by $\bar P$ of order 60,
+excluding 3 and 5. For $4177$ order 18 in size 36 excludes 3, and for
+$4721$ order 14 in size 28 excludes 7. These are all odd prime divisors
+of the respective products of group sizes. The index of the simultaneous
+image of $\langle P,T\rangle$ in that of $E_0(K)$ divides both $|I|$
+and the product of the sizes. Thus the images coincide.
+
+Let $N$ be the lcm of the two orders. As a fractional linear function
+of $x$ with unit determinant, $\pi$ reduces compatibly even at its
+poles. Test equality of its two reductions at $iP+bT$ for $0\le i<N$
+and $b=0,1$. In all three cases precisely $i=1,N-1$ work for each
+$b$. The common images are $\infty$ for $b=0$ and $k\bmod q$ for
+$b=1$, respectively $32,22,4$.
+
+\casepage{All higher digits}
+\subsection{Uniqueness in each simultaneous class}
+Put $R=NP$ and use $z=-x/Y_E$ at $O$. For $Q=P,P+T$ use respectively
+$g_Q=1/\pi,\pi-k$. Each is zero at its center and regular over
+$\Z_q$ there. In particular $1/\pi=x/(\alpha x+e)$ has unit denominator
+at both poles. Let $c_Q=g_Q(Q+R)/q\bmod q$.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$p$&$q$&$N$&$w\bmod q$&$z(R)/q$&$c_P$&$c_{P+T}$\\ \midrule
+881&53&60&15&33&13&36\\
+&53&60&38&49&45&39\\
+4177&41&18&20&26&11&13\\
+&41&18&21&27&13&34\\
+4721&23&14&9&5&10&2\\
+&23&14&14&1&2&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row compute $(n-1)P=(x_*,y_*)$ modulo $q^2$ with $n$ as
+in Section~\ref{images}. The last chord has inverse slope
+$x_* /(y_*-e)$ with unit denominator. The group law gives
+$z(nP)\equiv x_* /(y_*-e)\bmod q^2$.
+Multiply by $N/n$ to first order. Translation preserves $dx/(2Y_E)$,
+whose leading term at $O$ is $dz$. The two derivatives are therefore
+$2$ and $-2eY_E(P+T)/x(P+T)^2$. Negating a center changes the
+derivative sign.
+
+The kernel of simultaneous reduction is infinite cyclic by
+Proposition~\ref{rank} and the nonzero reduction of $T$. Write
+$R=d_0'G_0$ for a generator $G_0$ of that kernel. In the formal group
+on $q\Z_q$ multiplication has integral coefficients and inversion
+negates $z$. The series for multiplication by an integer is odd.
+If $z$ has order $b\ge1$, then
+$[q]z\equiv qz\bmod q^{b+2}$ since $3b\ge b+2$.
+A unit multiplier preserves the order and scales the leading residue.
+Thus the nonzero parameter entries force $q\nmid d_0'$ and order one
+for $z(G_0)$ at both places.
+
+For any nonzero increment $q^a n_0G_0$, $q\nmid n_0$, the leading
+coefficient in each target after dividing by $q^{a+1}$ is $n_0/d_0'$
+times the corresponding table entry, by integral Taylor expansion.
+The entries in each target column disagree at the two embeddings,
+also after simultaneous negation. A rational image would give identical
+values. Thus only the four centers can have rational image.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{liftlemma}, a point with $s\ne0$ forces $u=k$.
+But $C(2m,h)=-2p<0$, contradicting \eqref{forms}. Section~\ref{three}
+settles $s=0$.
+\end{proof}
+
+\casepage{The auxiliary genus-two curves}
+\appendix
+\section{The full covering descent for the two larger primes}
+For $p=4177,4721$ there is a stronger conclusion. Let $\cc_p$ be the
+smooth completion of
+\[
+             V^2=A(u,1)B(u,1)C(u,1).
+\]
+The three discriminants are $8p,8p,8$ and the pairwise resultants in
+order $AB,AC,BC$ are $128p^2,-16p,-16p$. Thus $\cc_p$ has genus two,
+with two rational points at infinity since $A_0 B_0$ is a square.
+
+\begin{prop}
+The fake two-Selmer set of $\cc_p$ is a singleton and
+$\cc_p(\Q)$ consists of the two points at infinity.
+\end{prop}
+\begin{proof}
+Use \cite[\S2]{BS} with algebra $K\times K\times\Q(\sqrt2)$,
+modulo squares and a common rational scalar. The total norm must be
+square. At each place the class is locally represented by
+$(r-\alpha s,r-\beta s,r-\sqrt2 s)$ at a primitive pair with square
+product $ABC$. We may avoid zeros of the factors by local constancy.
+At a simple branch point the square class of the vanishing factor
+is obtained from the other factors by the product condition on a
+punctured neighborhood. Infinity gives the identity.
+
+The three separate rational norm classes are represented locally by
+$A,B,C$. Off $2p$ at most one form vanishes modulo a prime by the
+resultants, hence all orders are even. At 2, even $r$ gives all orders
+one. Both odd gives all residues 7 modulo 8. The only possible case
+is $r$ odd and $s$ even with all residues 1 modulo 8. As $p\equiv1\bmod8$,
+each global class is 1 or $p$. At $p$ the double roots of $A,B$
+coincide, at 4006 or 3661 respectively for the two coefficients.
+Indeed $A_0 A=(A_0r-ts)^2-2ps^2$ and similarly for $B$. The two
+orders are both one at the root and both zero elsewhere. The only
+alternative to three squares is $(p,p,1)$. For this alternative
+$pA,pB,C$ must all be squares modulo 5 for $4177$ or 13 for $4721$.
+Testing the six or fourteen projective residues, including infinity,
+gives no solution.
+
+By the trace identity of Section~\ref{lift} each entry is thus a
+rational scalar times a square. The valuation argument there applies
+to the local representatives, also to the third factor with leading
+coefficient 1. Away from $2p$ the scalar orders have the same parity,
+due to the common local multiplier. Remove those parities globally.
+The real signs agree as in Lemma~\ref{liftlemma}, so take all scalars
+in $\{1,2,p,2p\}$. The test at 11 forces the first two scalars to
+agree modulo squares in $K$. Divide through by the first. Only $p$
+can remain in the third component, removed by the common multiplier
+$2p$. This proves the singleton assertion. Any finite rational point
+therefore satisfies the square conditions and lifts. The same negative
+value of $C$ as in Theorem~\ref{main} excludes it.
+\end{proof}
+
+\casepage{Reproducibility and sources}
+\section{How to check the computations}
+The \href{https://github.com/NickPlaysCrypto/fermat-quartics}{companion repository}
+and the \href{https://doi.org/10.5281/zenodo.25811196}{archived supplement}
+contain the source and arithmetic. From the extracted directory run
+\begin{center}
+\texttt{python3 -B supplement/verify.py}
+\end{center}
+on macOS or Linux with Python 3.13 or 3.14, SymPy 1.14.0, mpmath
+1.3.0 and the standard shell tools listed in the README. Keep assertions
+enabled. Verification uses integer and rational arithmetic, including
+outward bounds for real signs. The following directories are relative
+to \mfile{supplement/}.
+
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item \mfile{previous/} contains the two unpacked archives of \cite{old}.
+Its main computation constructs 68 finite tuples. Its alternate
+calculation uses a separate list of 53. The script \mfile{family.py}
+checks the common transfer and lift for all three cases.
+\item \mfile{rank/} computes both pairings for the two larger cases.
+The \mfile{sol} files give the cone triples. The \mfile{witnesses}
+files give the prime, the local root (null at $p$), and points in
+the basis $(1,v)$. The extra lists test changes of tangent contact.
+\item \mfile{arith-checks/} reconstructs polars by direct polarization,
+computes support from the determinant and tests local lifts and symbols
+without importing the main implementation. It shares the raw triples
+and witness lists. \mfile{matches.py} checks the explicit ratios in
+the original embeddings. \mfile{geo-checks/} restricts the quadrics
+to the planes. \mfile{reciprocity.py} checks the dyadic orbit sums
+using other places, reusing the embeddings and plane data.
+\item \mfile{cover/} verifies the finite exclusions and image tables.
+\mfile{cover-checks/} uses a projective addition ladder on the shifted
+curve for the two larger cases. The formal group proof supplies the
+passage to all orders.
+\end{itemize}
+\noindent\textbf{Status.} AI systems assisted in the mathematics,
+programming, drafting and separate computational reviews. The checks
+verify finite inputs to a written proof. Human peer review and an
+end-to-end formal proof remain outstanding.
+
+ \casepage{The earlier planes and references}
+\section{Plane coefficients for 881}\label{oldplanes}
+For completeness here are both planes from \cite[\S9]{old} in the
+normalization used for the five local contributions. Each row is one
+coefficient of $L_j$. The other plane in its orbit is obtained by
+negating the last two columns.
+\begin{center}
+\small
+\begin{tabular}{ccrrrr}
+\toprule
+$j$ & & $1$ & $v$ & $\rho_j$ & $v\rho_j$\\
+\midrule
+0&$s'_0$&525498880&16697856&1591861280&53744928\\
+ &$t'_0$&165557520&$-9783408$&1582725310&53032814\\
+ &$s'_1$&72084160040&267690088&143811729163&4819241795\\
+ &$t'_1$&$-14264707976$&1411566392&128285067977&4400264625\\
+\midrule
+1&$s'_0$&10543808&$-232576$&$-8958008$&$-313752$\\
+ &$t'_0$&1874768&$-32528$&1288903&58767\\
+ &$s'_1$&$-156543128$&$-3347800$&518306396&15332924\\
+ &$t'_1$&2354560600&$-88952808$&319040935&11882047\\
+\bottomrule
+\end{tabular}
+\end{center}
+For coefficients $l_0,\ldots,l_3$ in this order, form
+$\lambda=-l_{2j+1}/l_{2j}$. Verify $f_j(\lambda,1)=0$ and
+$\lambda\ne\bar\lambda$ over $F$. Substitute the linear equation
+$L_j=0$ for the first variable in $Q_y-\lambda Q_z$.
+The resulting ternary symmetric matrix is nonzero and all its
+two-rowed minors vanish. The restriction is therefore a doubled
+line, as required in Section~\ref{pencil}. These identities are
+verified by the earlier \mfile{checks/pencil.py}.
+
+\begingroup\small
+\begin{thebibliography}{10}\setlength\itemsep{0pt}
+\bibitem{Bruin} N. Bruin, Chabauty methods using elliptic curves,
+\emph{J. Reine Angew. Math.} \textbf{562} (2003), 27--49.
+\bibitem{BS} N. Bruin and M. Stoll, Two-cover descent on hyperelliptic
+curves, \emph{Math. Comp.} \textbf{78} (2009), 2347--2370.
+\bibitem{F1} T. Fisher, Higher descents on an elliptic curve with a rational
+2-torsion point, \href{https://arxiv.org/abs/1509.03234}{arXiv:1509.03234}.
+\bibitem{F2} T. Fisher, On binary quartics and the Cassels--Tate pairing,
+\href{https://arxiv.org/abs/2208.14977}{arXiv:2208.14977}.
+\bibitem{FW} E. V. Flynn and J. L. Wetherell, Covering collections and a
+challenge problem of Serre, \emph{Acta Arith.} \textbf{98} (2001), 197--205.
+\bibitem{Lang} S. Lang, Algebraic groups over finite fields,
+\emph{Amer. J. Math.} \textbf{78} (1956), 555--563.
+\bibitem{old} nickplayscrypto, Rational points on the Fermat quartic
+$X^4+Y^4=881Z^4$, preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25798542}{doi:10.5281/zenodo.25798542}.
+\bibitem{Pad} O. P\u{a}durariu, \emph{Rational points on curves with extra
+structure}, Ph.D. thesis, Boston University (2023), Chapter 2.
+\bibitem{Sil} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves},
+2nd ed., GTM 106, Springer, 2009.
+\bibitem{Sp} B. K. Spearman, Elliptic curves $y^2=x^3-px$ of rank two,
+\emph{Math. J. Okayama Univ.} \textbf{49} (2007), 183--184.
+\end{thebibliography}
+\endgroup
+\end{document}

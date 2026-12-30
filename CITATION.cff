@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the archived preprint."
+title: "Higher descent and rational points on three Fermat quartics with coefficients 881, 4177 and 4721"
+authors:
+  - name: "nickplayscrypto"
+version: "1.0"
+date-released: 2026-12-30
+doi: 10.5281/zenodo.25811196
+url: "https://doi.org/10.5281/zenodo.25811196"
+repository-code: "https://github.com/NickPlaysCrypto/fermat-quartics"

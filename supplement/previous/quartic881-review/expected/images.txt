@@ -1,0 +1,5 @@
+Good reduction group sizes at 53 and 59 [48, 60, 74, 46]
+root, order P, 60P parameter/53, slopes 15 6 33 [13, 36]
+root, order P, 60P parameter/53, slopes 38 60 49 [45, 39]
+Agreements [(1, 0, None), (1, 1, 32), (59, 0, None), (59, 1, 32)]
+Lift: s divisible by 3. Positive candidate classes at 3: 1 and 1762, both squares in K.

@@ -1,0 +1,32 @@
+Checked the pencil and plane restrictions. Support [2, 5, 11, 13, 19, 41, 61, 419, 881]
+Place, invariant in halves, witnesses, last search index, match to first (zero-based)
+2.153 1 4 63 0
+2.103 1 4 0 1
+5.1 0 4 5 None
+5.4 1 4 20 None
+11.1 0 4 1 None
+11.10 0 4 6 None
+13.6 0 4 1 None
+13.7 0 4 8 None
+19.8 0 4 4 None
+19.11 1 4 4 None
+41.15 0 4 4 None
+41.26 0 4 5 None
+61.24 0 4 0 None
+61.37 0 4 5 None
+419.128 0 4 0 None
+419.291 0 4 1 None
+881.0 1 4 7 0
+Real -1 alpha signs (0, 1, 1, 0) point signs [(0, 0, 0, 1), (0, 1, 1, 1), (1, 0, 0, 0), (1, 1, 1, 0)]
+Real 1 alpha signs (0, 0, 0, 0) point signs [(0, 0, 1, 1), (0, 1, 0, 1), (1, 0, 1, 0), (1, 1, 0, 0)]
+Higher sum = 1/2
+lower True 0 [(1, 0), (0, 0), (0, 0), (1, 1), (0, 0), (0, 0), (0, 0)]
+lower True 1 [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (1, 0)]
+lower False 0 [(1, 0), (0, 1), (0, 1), (1, 1), (0, 0), (0, 0), (0, 0)]
+lower False 1 [(1, 0), (0, 0), (0, 0), (1, 0), (0, 0), (0, 0), (1, 0)]
+Lower minor is nonsingular
+Minkowski and principal ideals through 14. Sel2 order <= 16
+Orders of the same point over the two primes above 11 are 14 and 10.
+Plus quartic -> translated cubic. Direct trace determinant 80*sqrt(2)/9
+Direct 1681 quotient and both independent differentials verified.
+Separating A,B,T: [(89, 34, 31, 40, [1, 1, 0]), (97, 22, 4, 17, [0, 1, 1]), (137, 37, 23, 51, [1, 1, 1])]
